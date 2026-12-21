@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Logout{% endblock %}
+{% block content %}
+<section class="small glass">
+    <h1>Logout</h1>
+    <p>Are you sure you want to logout, {{ user.username }}?</p>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="buttons">
+            <button type="submit" class="btn btn-blue">Logout</button>
+            <a href="{% url 'list_doctor' %}" class="btn">Back</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

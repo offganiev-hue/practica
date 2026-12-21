@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}My appointments{% endblock %}
+{% block content %}
+<section class="panel glass page-head">
+    <h1>My appointments</h1>
+</section>
+
+{% for apoint in apoints %}
+    <article class="apoint glass">
+        <div class="calendar">
+            <span>{{ apoint.appoint_date|date:"M" }}</span>
+            <strong>{{ apoint.appoint_date|date:"d" }}</strong>
+        </div>
+        <div class="apoint-text">
+            <h2>{{ apoint.doctor.full_name }}</h2>
+            <p class="muted">{{ apoint.appoint_date }}</p>
+        </div>
+        <span class="status {{ apoint.status }}">{{ apoint.status }}</span>
+        {% if apoint.status != 'cancelled' %}
+            <form action="{% url 'cancel_apoint' apoint.pk %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn red-text">Cancel</button>
+            </form>
+        {% endif %}
+    </article>
+{% empty %}
+    <p class="empty glass">No appointments yet.</p>
+{% endfor %}
+{% endblock %}

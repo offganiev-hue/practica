@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<section class="panel glass">
+    <div class="page-head">
+        <div>
+            <h1>Doctors</h1>
+            <p class="muted">Welcome, {{ user.username }}!</p>
+        </div>
+        <a href="{% url 'create_doctor' %}" class="btn">+ Add doctor</a>
+    </div>
+
+    <form method="get" class="filters">
+        <input name="q" value="{{ request.GET.q }}" placeholder="Doctor name" aria-label="Doctor name">
+        <select name="department_id" aria-label="Department">
+            <option value="">All departments</option>
+            {% for depart in departs %}
+                <option value="{{ depart.pk }}"
+                    {% if selected_depart == depart.pk %}selected{% endif %}>
+                    {{ depart.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <select name="order" aria-label="Order">
+            <option value="">Default order</option>
+            <option value="experiance" {% if request.GET.order == 'experiance' %}selected{% endif %}>
+                Most experienced first
+            </option>
+        </select>
+        <button type="submit" class="btn btn-blue">Search</button>
+        <a href="{% url 'list_doctor' %}" class="btn">Clear</a>
+    </form>
+</section>
+
+<div class="cards">
+{% for doctor in doctors %}
+    <article class="card glass">
+        {% if doctor.photo %}
+            <img src="{{ doctor.photo.url }}" alt="{{ doctor.full_name }}" class="photo">
+        {% else %}
+            <div class="photo letter">{{ doctor.full_name|slice:":1"|upper }}</div>
+        {% endif %}
+        <div class="card-text">
+            <h2>{{ doctor.full_name }}</h2>
+            <p class="muted">{{ doctor.specializa }}</p>
+            <div class="tags">
+                <span class="tag">{{ doctor.experiance }} years</span>
+                <a href="{% url 'detail_depart' doctor.department.pk %}" class="tag">{{ doctor.department.name }}</a>
+            </div>
+        </div>
+        <div class="card-buttons">
+            <a href="{% url 'create_apoint' doctor.pk %}" class="btn btn-blue">Book appointment</a>
+            <a href="{% url 'update_doctor' doctor.pk %}" class="btn">Update</a>
+            <a href="{% url 'delete_doctor' doctor.pk %}" class="btn red-text">Delete</a>
+        </div>
+    </article>
+{% endfor %}
+</div>
+
+{% if not doctors %}
+    <p class="empty glass">No doctors found.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Add department{% endblock %}
+{% block content %}
+<section class="small glass">
+    <h1>Add department</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label class="field">Department name
+            <input name="name" maxlength="255" required>
+        </label>
+        <div class="buttons">
+            <button type="submit" class="btn btn-blue">Save</button>
+            <a href="{% url 'list_depart' %}" class="btn">Back</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Book appointment{% endblock %}
+{% block content %}
+<section class="small glass">
+    <h1>Book appointment</h1>
+    <p class="muted">Doctor: {{ doctor.full_name }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <label class="field">Date
+            <input type="date" name="appoint_date" required>
+        </label>
+        <div class="buttons">
+            <button type="submit" class="btn btn-blue">Save</button>
+            <a href="{% url 'list_doctor' %}" class="btn">Back</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

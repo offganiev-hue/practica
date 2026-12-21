@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Clinic{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="nav glass">
+        <a href="{% url 'list_doctor' %}" class="logo">Clinic</a>
+
+        {% if user.is_authenticated %}
+            <div class="links">
+                <a href="{% url 'list_doctor' %}" {% if request.path == '/' %}class="active"{% endif %}>Doctors</a>
+                <a href="{% url 'list_depart' %}" {% if request.path == '/list-depart' %}class="active"{% endif %}>Departments</a>
+                <a href="{% url 'list_apoint' %}" {% if request.path == '/list-apoint' %}class="active"{% endif %}>Appointments</a>
+            </div>
+            <span class="username">{{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn">Logout</button>
+            </form>
+        {% else %}
+            <div class="links"></div>
+            <a href="{% url 'register' %}" class="btn">Register</a>
+            <a href="{% url 'login' %}" class="btn">Login</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

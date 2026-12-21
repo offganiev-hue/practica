@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ depart.name }}{% endblock %}
+{% block content %}
+<section class="panel glass page-head">
+    <h1>{{ depart.name }}</h1>
+    <a href="{% url 'list_depart' %}" class="btn">Back</a>
+</section>
+
+<div class="cards">
+{% for doctor in depart_doctors %}
+    <article class="card glass">
+        {% if doctor.photo %}
+            <img src="{{ doctor.photo.url }}" alt="{{ doctor.full_name }}" class="photo">
+        {% else %}
+            <div class="photo letter">{{ doctor.full_name|slice:":1"|upper }}</div>
+        {% endif %}
+        <div class="card-text">
+            <h2>{{ doctor.full_name }}</h2>
+            <p class="muted">{{ doctor.specializa }}</p>
+            <div class="tags">
+                <span class="tag">{{ doctor.experiance }} years</span>
+            </div>
+        </div>
+        <div class="card-buttons">
+            <a href="{% url 'create_apoint' doctor.pk %}" class="btn btn-blue">Book appointment</a>
+        </div>
+    </article>
+{% endfor %}
+</div>
+
+{% if not depart_doctors %}
+    <p class="empty glass">No doctors in this department.</p>
+{% endif %}
+{% endblock %}

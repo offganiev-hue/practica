@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<section class="panel glass page-head">
+    <h1>Departments</h1>
+    <a href="{% url 'create_depart' %}" class="btn">+ Add department</a>
+</section>
+
+<div class="cards">
+{% for depart in departs %}
+    <article class="card glass">
+        <div class="card-text">
+            <h2>{{ depart.name }}</h2>
+        </div>
+        <div class="card-buttons">
+            <a href="{% url 'detail_depart' depart.pk %}" class="btn">Doctors</a>
+            <a href="{% url 'delete_depart' depart.pk %}" class="btn red-text">Delete</a>
+        </div>
+    </article>
+{% endfor %}
+</div>
+
+{% if not departs %}
+    <p class="empty glass">No departments yet.</p>
+{% endif %}
+{% endblock %}

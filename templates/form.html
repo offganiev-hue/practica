@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="small glass">
+    <h1>{{ title }}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="field">Full name
+            <input name="full_name" value="{{ doctor.full_name }}" maxlength="255" required>
+        </label>
+        <label class="field">Specialization
+            <input name="specializa" value="{{ doctor.specializa }}" maxlength="255" required>
+        </label>
+        <label class="field">Department
+            <select name="department_id" required>
+                <option value="">Choose a department</option>
+                {% for depart in departs %}
+                    <option value="{{ depart.pk }}" {% if depart.pk == doctor.department.pk %}selected{% endif %}>{{ depart.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="field">Years of experience
+            <input type="number" name="experiance" value="{{ doctor.experiance }}" min="0" max="99" required>
+        </label>
+        <label class="field">Photo
+            <input type="file" name="photo" accept="image/*">
+        </label>
+        <div class="buttons">
+            <button type="submit" class="btn btn-blue">Save</button>
+            <a href="{% url 'list_doctor' %}" class="btn">Back</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
